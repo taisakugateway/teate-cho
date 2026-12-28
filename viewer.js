@@ -233,7 +233,7 @@ async function unpack(){const S=window.BODY,s=atob(S.data),z=new Uint8Array(s.le
  const b=new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()),get=(o,n,i)=>{const q=b[o+i]|b[o+n+i]<<8;return(q>>>1)^-(q&1)};
  let vi=0,ii=0;S.mesh=S.parts.map(([id,k,n,c])=>{const f=new Float32Array(n),x=new Uint16Array(c),l=[0,0,0];for(let i=0;i<n;i++){l[i%3]=(l[i%3]+get(0,S.nv,vi++))<<16>>16;f[i]=l[i%3]*S.scale+S.center[i%3]}
   let hi=0;for(let i=0;i<c;i++){x[i]=hi-get(S.nv*2,S.ni,ii++);if(x[i]===hi)hi++}return[id,k,f,x]});S.data=''}
-function init(){const S=window.BODY;R=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+function init(){const S=window.BODY;R=new THREE.WebGLRenderer({canvas:document.getElementById('cv'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,3));R.outputEncoding=THREE.sRGBEncoding;
  scene=new THREE.Scene;cam=new THREE.PerspectiveCamera(30,1,.05,10);scene.add(cam,new THREE.HemisphereLight('#fff','#6b4038',.75));const sun=new THREE.DirectionalLight('#fff',.85);sun.position.set(-.6,1,.6);cam.add(sun);marks=new THREE.Group;scene.add(marks);
  for(const [id,k,f,ix] of S.mesh){const n=f.length;
   const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.BufferAttribute(f,3));g.setIndex(new THREE.BufferAttribute(ix,1));g.computeVertexNormals();g.computeBoundingBox();
